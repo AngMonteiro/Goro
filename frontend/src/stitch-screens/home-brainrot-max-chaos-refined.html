@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GORÓ DA MANSÃO | BRAINROT MAX CHAOS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#004f58",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-fixed": "#001f24",
+                        "tertiary-fixed": "#9cf0ff",
+                        "secondary-fixed": "#ffd7f5",
+                        "primary-fixed-dim": "#abd600",
+                        "on-primary-container": "#556d00",
+                        "surface-bright": "#3a3939",
+                        "tertiary": "#ffffff",
+                        "secondary-container": "#fe00fe",
+                        "primary-container": "#c3f400",
+                        "primary": "#ffffff",
+                        "secondary-fixed-dim": "#ffabf3",
+                        "on-background": "#e5e2e1",
+                        "surface-tint": "#abd600",
+                        "surface-dim": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline-variant": "#444933",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-secondary-fixed": "#380038",
+                        "on-error": "#690005",
+                        "surface-container": "#201f1f",
+                        "on-secondary-fixed-variant": "#810081",
+                        "inverse-primary": "#506600",
+                        "on-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#353534",
+                        "background": "#131313",
+                        "on-primary-fixed": "#161e00",
+                        "surface": "#131313",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#00363d",
+                        "on-primary": "#283500",
+                        "inverse-on-surface": "#313030",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "outline": "#8e9379",
+                        "secondary": "#ffabf3",
+                        "on-tertiary-container": "#006f7c",
+                        "inverse-surface": "#e5e2e1",
+                        "primary-fixed": "#c3f400",
+                        "tertiary-fixed-dim": "#00daf3",
+                        "on-secondary": "#5b005b",
+                        "tertiary-container": "#9cf0ff",
+                        "on-secondary-container": "#500050",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "80px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "section-gap": "160px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Anton"],
+                        "display-xl": ["Anton"],
+                        "headline-lg": ["Anton"]
+                    },
+                    "fontSize": {
+                        "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["40px", {"lineHeight": "44px", "fontWeight": "400"}],
+                        "display-xl": ["120px", {"lineHeight": "110px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "headline-lg": ["64px", {"lineHeight": "70px", "letterSpacing": "0.02em", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48; }
+        .chromatic-aberration-effect {
+            text-shadow: 2px 0 0 #fe00fe, -2px 0 0 #c3f400;
+            animation: jitter 0.2s infinite;
+        }
+        @keyframes jitter {
+            0% { transform: translate(0,0); }
+            25% { transform: translate(-1px, 1px); }
+            50% { transform: translate(1px, -1px); }
+            75% { transform: translate(-1px, -1px); }
+            100% { transform: translate(1px, 1px); }
+        }
+        .glow-green { box-shadow: 0 0 20px rgba(195, 244, 0, 0.4); }
+        .glow-pink { box-shadow: 0 0 20px rgba(254, 0, 254, 0.4); }
+        .scanline::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(195, 244, 0, 0.2);
+            top: 0;
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #c3f400; border-radius: 4px; }
+        .floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        .stagger-1 { animation-delay: 0.5s; }
+        .stagger-2 { animation-delay: 1.2s; }
+        .stagger-3 { animation-delay: 2s; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- TopAppBar from COMPONENTS_22 -->
+<header class="docked full-width top-0 sticky z-50 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-primary/20 bg-surface-dim shadow-[0_0_20px_rgba(195,244,0,0.3)] transition-transform duration-200 h-24 flex justify-between items-center w-full px-margin-desktop">
+<div class="flex items-center gap-12">
+<a href="index.html" class="font-display-xl text-primary dark:text-primary italic hover:text-secondary transition-colors cursor-pointer text-headline-lg">GORÓ DA MANSÃO</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed border-b-2 border-primary-fixed pb-1" href="produtos-ptbr.html">SHOP</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" href="ciencia-reducao-danos-refined.html">HARM REDUCTION</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" href="home-brainrot-max-chaos-refined.html">PARTY MODE</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" href="caixa-ohio-misterio-refined.html">TRACK ORDER</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-none font-headline-lg text-[20px] uppercase italic scale-105 active:scale-95 transition-transform duration-200">GET THE GLOW</button>
+<div class="flex items-center gap-4 text-primary-fixed">
+<span class="material-symbols-outlined cursor-pointer hover:bg-primary hover:text-on-primary transition-all duration-300 p-2 rounded-full" data-icon="shopping_cart">shopping_cart</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-primary hover:text-on-primary transition-all duration-300 p-2 rounded-full" data-icon="bolt">bolt</span>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen w-full flex items-center justify-center overflow-hidden py-margin-desktop px-margin-desktop bg-surface-dim">
+<!-- Chaotic Sticker Layer -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+<img alt="Brainrot Sticker" class="absolute top-[10%] left-[5%] w-48 rotate-12 floating opacity-40 stagger-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkxwaGi85UJooyOmmetcgUKh9m0AKDZDZOwI4_sB54_bTCki-T_BSfuGl42FQUiDQtLZxOKRD_F6a_7idvG8zFyVWt1d7VXMGM5D_oKdJcG28Rdx6UshS2BFoQ1910Hs577bxdx6SBhL30cONQbw3fghCPAp7l5YTg4tjrlYh17TkcpMYlYiqczHf015rnMqfPI08OmC4qs0f1I_fucXq_3FsPY3Rt-mDuSAMe3XyCkgknXHAjUCRm4yQt9kvTkHAWgmlR4jmriHze"/>
+<img alt="Brainrot Sticker" class="absolute bottom-[15%] right-[5%] w-64 -rotate-12 floating opacity-30 stagger-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkxwaGi85UJooyOmmetcgUKh9m0AKDZDZOwI4_sB54_bTCki-T_BSfuGl42FQUiDQtLZxOKRD_F6a_7idvG8zFyVWt1d7VXMGM5D_oKdJcG28Rdx6UshS2BFoQ1910Hs577bxdx6SBhL30cONQbw3fghCPAp7l5YTg4tjrlYh17TkcpMYlYiqczHf015rnMqfPI08OmC4qs0f1I_fucXq_3FsPY3Rt-mDuSAMe3XyCkgknXHAjUCRm4yQt9kvTkHAWgmlR4jmriHze"/>
+<img alt="Brainrot Sticker" class="absolute top-[40%] left-[60%] w-32 rotate-45 floating opacity-20 stagger-3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkxwaGi85UJooyOmmetcgUKh9m0AKDZDZOwI4_sB54_bTCki-T_BSfuGl42FQUiDQtLZxOKRD_F6a_7idvG8zFyVWt1d7VXMGM5D_oKdJcG28Rdx6UshS2BFoQ1910Hs577bxdx6SBhL30cONQbw3fghCPAp7l5YTg4tjrlYh17TkcpMYlYiqczHf015rnMqfPI08OmC4qs0f1I_fucXq_3FsPY3Rt-mDuSAMe3XyCkgknXHAjUCRm4yQt9kvTkHAWgmlR4jmriHze"/>
+<div class="absolute top-[20%] right-[10%] font-display-xl text-[120px] text-primary/5 select-none -rotate-12">BRAINROT</div>
+<div class="absolute bottom-[10%] left-[15%] font-display-xl text-[100px] text-secondary/5 select-none rotate-6">MAX CHAOS</div>
+</div>
+<div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 items-center gap-16 z-10">
+<div class="space-y-8">
+<div class="inline-block bg-secondary-container text-on-secondary-container px-4 py-1 font-label-sm text-label-sm uppercase tracking-widest animate-pulse">MODO CAOS: ATIVO</div>
+<h2 class="font-display-xl text-[110px] leading-[0.9] text-primary italic uppercase chromatic-aberration-effect tracking-tighter">O SABOOOOOOOOR DA FESTA</h2>
+<p class="text-body-md text-on-surface-variant max-w-lg border-l-4 border-primary-fixed pl-6">
+                    Redução de danos para a elite. GORÓ DA MANSÃO não é apenas um energético — é uma vantagem técnica tática projetada para abastecer sua noite e proteger sua recuperação. Zero açúcar, foco máximo.
+                </p>
+<div class="flex flex-wrap gap-4">
+<a href="produtos-ptbr.html" class="inline-block text-center bg-primary-fixed text-on-primary-fixed px-8 py-4 font-headline-lg text-2xl uppercase italic glow-green hover:translate-x-2 hover:-translate-y-1 transition-transform">PEÇA O CAOS</a>
+<a href="ciencia-reducao-danos-refined.html" class="inline-block text-center border border-secondary text-secondary px-8 py-4 font-headline-lg text-2xl uppercase italic hover:bg-secondary hover:text-on-secondary transition-all">LAUDOS TÉCNICOS</a>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-10 bg-gradient-to-tr from-primary/30 to-secondary/30 blur-[100px] opacity-40 group-hover:opacity-60 transition-opacity"></div>
+<!-- Hero Character: IMAGE_7 -->
+<img alt="Shark with sneakers" class="relative z-10 w-full drop-shadow-[0_0_80px_rgba(195,244,0,0.6)] group-hover:scale-110 group-hover:rotate-2 transition-all duration-700 ease-out floating" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkxwaGi85UJooyOmmetcgUKh9m0AKDZDZOwI4_sB54_bTCki-T_BSfuGl42FQUiDQtLZxOKRD_F6a_7idvG8zFyVWt1d7VXMGM5D_oKdJcG28Rdx6UshS2BFoQ1910Hs577bxdx6SBhL30cONQbw3fghCPAp7l5YTg4tjrlYh17TkcpMYlYiqczHf015rnMqfPI08OmC4qs0f1I_fucXq_3FsPY3Rt-mDuSAMe3XyCkgknXHAjUCRm4yQt9kvTkHAWgmlR4jmriHze"/>
+<div class="absolute -bottom-12 -right-6 bg-secondary text-on-secondary p-4 font-display-xl text-3xl italic uppercase -rotate-6 shadow-2xl z-20 chromatic-aberration-effect">
+                    SHAPE INEXPLICÁVEL
+                </div>
+</div>
+</div>
+<!-- Dynamic Scroller Label -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">SCROLL PARA ASCENDER</span>
+<div class="w-1 h-12 bg-gradient-to-b from-primary-fixed to-transparent animate-bounce"></div>
+</div>
+</section>
+<!-- Bento Grid: Damage Reduction vs Chaos -->
+<section class="py-section-gap px-margin-desktop bg-surface-container-lowest relative overflow-hidden border-y border-primary/10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter auto-rows-[300px]">
+<!-- Large Feature: The Formula -->
+<div class="md:col-span-2 md:row-span-2 bg-surface-container-highest border border-primary/20 relative group overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA53_1Kn11pal-dmedXMwyPOn2gcqrnGxoqLgaeV45HZg3AhnpKHi7qehq41r1BLBzSwAB-GTgYoALURbL6CLy8TFiCN770lRKwibSkj3bvjRBvtMiI308kJ9f0TOVmWRlrl9jZQxOsboekccpOybI08dNCG2sZkFCAnK03lY-Y_Kl4mJsKvtp8dquiVWHOGBu_ReXL2Dn49alr7ZhQloFOBiln2HPyLdkg-4GlPg1EcHOIhMPGcg_KelieO7cuyAI-8sFlSvecysIz"/>
+<div class="relative z-10 p-12 h-full flex flex-col justify-end">
+<div class="font-label-sm text-label-sm text-primary-fixed mb-4">ESPECIFICAÇÃO TÉCNICA DR-01</div>
+<h3 class="font-headline-lg text-headline-lg uppercase italic mb-4">RECUPERAÇÃO ENGENHERADA</h3>
+<p class="text-on-surface-variant">Blend proprietário de eletrólitos fundidos com botânicos naturais para resistência sem crash. Redução de Danos levada ao extremo.</p>
+</div>
+<div class="scanline"></div>
+</div>
+<!-- Toggle Card -->
+<div class="md:col-span-2 bg-surface border border-secondary/30 flex flex-col items-center justify-center p-8 gap-6 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent"></div>
+<h4 class="font-headline-lg text-3xl uppercase italic z-10">TROCAR VIBE</h4>
+<div class="relative w-48 h-20 bg-surface-container-high rounded-full p-2 cursor-pointer border border-on-surface-variant/20 z-10" id="vibe-toggle">
+<div class="absolute left-2 top-2 h-16 w-20 bg-primary-container transition-all duration-300 shadow-xl flex items-center justify-center" id="toggle-knob">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="bolt">bolt</span>
+</div>
+</div>
+<div class="flex gap-8 font-label-sm text-label-sm uppercase z-10">
+<span class="text-primary-fixed font-bold" id="label-damage">REDUÇÃO DE DANOS</span>
+<span class="text-on-surface-variant" id="label-party">SABOR PARTY</span>
+</div>
+</div>
+<!-- Small Data Card -->
+<div class="bg-surface-container-high border border-outline-variant p-6 flex flex-col justify-between hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors cursor-default">
+<span class="material-symbols-outlined text-4xl" data-icon="health_and_safety">health_and_safety</span>
+<div>
+<div class="text-4xl font-headline-lg italic leading-none">0%</div>
+<div class="font-label-sm text-label-sm uppercase">TEOR DE AÇÚCAR</div>
+</div>
+</div>
+<!-- Small Data Card -->
+<div class="bg-surface-container-high border border-outline-variant p-6 flex flex-col justify-between hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-default">
+<span class="material-symbols-outlined text-4xl" data-icon="celebration">celebration</span>
+<div>
+<div class="text-4xl font-headline-lg italic leading-none">MAX</div>
+<div class="font-label-sm text-label-sm uppercase">ENERGIA SOCIAL</div>
+</div>
+</div>
+<!-- Visual Element: The Sticker Pack -->
+<div class="md:col-span-2 bg-surface-dim border border-primary/10 relative overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD3CjVcfUSRnNgst_v1cgM2lTfgaMqhC-n-jnmpc9lChsmgeFWBy29egMynERaf4b5qbILhcLbt185HdcazUh2WjN4E3KSNCcTUBg1D1nuCUgRuqajU7-FPZWi0DLfzi7IzzNSuteo7oZsoOxhgF4KmN7Kh8CRtP6Q-pkHWiZ4LOK7TZWYWgYO_yp5V5nmWfWbBDvX4M9-wh6RRsG1cu_syO875Ui4ZBCl60VkCbqjc57TrPfT9L-67PUwFsN4bEQwj9VZTIKWKuXK"/>
+<div class="absolute inset-0 bg-black/40 p-8 flex flex-col justify-between">
+<div class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed self-start px-2 py-1">DROP LIMITADO</div>
+<h3 class="font-headline-lg text-4xl uppercase italic">COLECIONE O CAOS</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Goró Section -->
+<section class="py-section-gap px-margin-desktop bg-surface-dim relative border-t border-primary/10">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-24 items-center">
+<div class="flex-1 space-y-12">
+<h2 class="font-display-xl text-headline-lg uppercase italic text-primary">POR QUE GORÓ?</h2>
+<div class="space-y-8">
+<div class="flex items-start gap-6 border-l-4 border-primary-fixed pl-6 group">
+<div class="pt-1">
+<span class="material-symbols-outlined text-primary-fixed text-3xl" data-icon="science">science</span>
+</div>
+<div>
+<h4 class="font-headline-lg text-2xl uppercase italic mb-2 group-hover:text-primary-fixed transition-colors">QUÍMICA LIMPA</h4>
+<p class="text-on-surface-variant">Laudos transparentes para cada lote. Removemos conservantes tóxicos das marcas legadas.</p>
+</div>
+</div>
+<div class="flex items-start gap-6 border-l-4 border-secondary pl-6 group">
+<div class="pt-1">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="bolt">bolt</span>
+</div>
+<div>
+<h4 class="font-headline-lg text-2xl uppercase italic mb-2 group-hover:text-secondary transition-colors">VELOCIDADE EXTENDIDA</h4>
+<p class="text-on-surface-variant">Cafeína de liberação prolongada com L-Teanina para o flow state perfeito sem tremedeira.</p>
+</div>
+</div>
+<div class="flex items-start gap-6 border-l-4 border-on-surface pl-6 group">
+<div class="pt-1">
+<span class="material-symbols-outlined text-on-surface text-3xl" data-icon="star">star</span>
+</div>
+<div>
+<h4 class="font-headline-lg text-2xl uppercase italic mb-2 group-hover:text-primary transition-colors">PALETA PREMIUM</h4>
+<p class="text-on-surface-variant">Desenvolvido por mixologistas para ter gosto de noite de luxo, não de xarope industrial.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 relative">
+<div class="aspect-square bg-surface-container-highest border border-primary/30 p-12 relative overflow-hidden flex items-center justify-center">
+<img alt="Product Character" class="w-full h-full object-contain relative z-10 floating" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkxwaGi85UJooyOmmetcgUKh9m0AKDZDZOwI4_sB54_bTCki-T_BSfuGl42FQUiDQtLZxOKRD_F6a_7idvG8zFyVWt1d7VXMGM5D_oKdJcG28Rdx6UshS2BFoQ1910Hs577bxdx6SBhL30cONQbw3fghCPAp7l5YTg4tjrlYh17TkcpMYlYiqczHf015rnMqfPI08OmC4qs0f1I_fucXq_3FsPY3Rt-mDuSAMe3XyCkgknXHAjUCRm4yQt9kvTkHAWgmlR4jmriHze"/>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-4 bg-primary-fixed/20 blur-xl rotate-45"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[120%] w-4 bg-secondary/20 blur-xl rotate-45"></div>
+</div>
+<div class="absolute -bottom-6 -right-6 bg-primary-container text-on-primary-container p-6 font-headline-lg text-xl italic uppercase shadow-2xl border-4 border-background z-20">
+                    APROVADO PELA ELITE
+                </div>
+</div>
+</div>
+</section>
+<!-- Chaos Banner -->
+<section class="h-64 bg-secondary flex items-center overflow-hidden whitespace-nowrap border-y-8 border-background">
+<div class="flex animate-[scroll_20s_linear_infinite] gap-12">
+<span class="font-display-xl text-on-secondary text-7xl uppercase italic opacity-20">MAX CHAOS MODE</span>
+<span class="font-display-xl text-on-secondary text-7xl uppercase italic">MODO CAOS TOTAL</span>
+<span class="font-display-xl text-on-secondary text-7xl uppercase italic opacity-20">MAX CHAOS MODE</span>
+<span class="font-display-xl text-on-secondary text-7xl uppercase italic">MODO CAOS TOTAL</span>
+<span class="font-display-xl text-on-secondary text-7xl uppercase italic opacity-20">MAX CHAOS MODE</span>
+</div>
+</section>
+</main>
+<!-- SideNavBar from COMPONENTS_22 -->
+<aside class="fixed left-0 top-0 h-full w-80 bg-surface-container-highest dark:bg-surface-container-highest border-r border-secondary/30 shadow-[10px_0_30px_rgba(254,0,254,0.2)] flex flex-col pt-10 translate-x-[-100%] hover:translate-x-0 transition-transform duration-500 z-[60] group/nav">
+<div class="px-8 mb-12">
+<img alt="Shark with sneakers sticker" class="w-16 h-16 rounded-full mb-4 border-2 border-secondary p-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkxwaGi85UJooyOmmetcgUKh9m0AKDZDZOwI4_sB54_bTCki-T_BSfuGl42FQUiDQtLZxOKRD_F6a_7idvG8zFyVWt1d7VXMGM5D_oKdJcG28Rdx6UshS2BFoQ1910Hs577bxdx6SBhL30cONQbw3fghCPAp7l5YTg4tjrlYh17TkcpMYlYiqczHf015rnMqfPI08OmC4qs0f1I_fucXq_3FsPY3Rt-mDuSAMe3XyCkgknXHAjUCRm4yQt9kvTkHAWgmlR4jmriHze"/>
+<h2 class="font-display-xl text-secondary text-3xl leading-none">BRAINROT MAX</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">MODO CAOS ATIVADO</p>
+</div>
+<nav class="flex-grow flex flex-col gap-2">
+<a class="bg-secondary text-on-secondary font-bold rounded-lg mx-2 px-4 py-3 flex items-center gap-4 hover:translate-x-2 transition-transform chromatic-aberration-effect" href="home-brainrot-max-chaos-refined.html">
+<span class="material-symbols-outlined" data-icon="celebration">celebration</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-[24px]">A FESTA</span>
+</a>
+<a class="text-on-surface-variant hover:text-secondary px-6 py-3 flex items-center gap-4 hover:translate-x-2 transition-transform" href="ciencia-reducao-danos-refined.html">
+<span class="material-symbols-outlined" data-icon="health_and_safety">health_and_safety</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-[24px]">CONTROLE DE DANOS</span>
+</a>
+<a class="text-on-surface-variant hover:text-secondary px-6 py-3 flex items-center gap-4 hover:translate-x-2 transition-transform" href="produtos-ptbr.html">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-[24px]">MERCH</span>
+</a>
+<a class="text-on-surface-variant hover:text-secondary px-6 py-3 flex items-center gap-4 hover:translate-x-2 transition-transform" href="legado-mansao-comunidade-refined.html">
+<span class="material-symbols-outlined" data-icon="sticker">sticker</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-[24px]">LEGADO</span>
+</a>
+<a class="text-on-surface-variant hover:text-secondary px-6 py-3 flex items-center gap-4 hover:translate-x-2 transition-transform" href="index.html">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-[24px]">PORTAL</span>
+</a>
+</nav>
+<div class="p-8">
+<button class="w-full bg-secondary text-on-secondary py-4 font-headline-lg text-xl uppercase italic rounded-lg glow-pink">LIBERE O GLOW</button>
+</div>
+</aside>
+<!-- Footer from COMPONENTS_22 -->
+<footer class="full-width relative overflow-hidden bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-primary-fixed/10 flex flex-col items-center justify-center py-section-gap px-margin-desktop w-full">
+<h2 class="font-display-xl text-surface-container-highest/50 absolute left-1/2 -translate-x-1/2 top-10 pointer-events-none scale-150 uppercase italic">GORÓ DA MANSÃO</h2>
+<div class="z-10 text-center space-y-8">
+<div class="flex gap-12 justify-center font-label-sm text-label-sm uppercase tracking-widest mb-12">
+<a class="text-on-surface-variant hover:text-primary footer-links:hover:tracking-tighter transition-all" href="#">PRIVACIDADE</a>
+<a class="text-on-surface-variant hover:text-primary footer-links:hover:tracking-tighter transition-all" href="#">TERMOS</a>
+<a class="text-on-surface-variant hover:text-primary footer-links:hover:tracking-tighter transition-all" href="#">ATACADO</a>
+<a class="text-on-surface-variant hover:text-primary footer-links:hover:tracking-tighter transition-all" href="#">LAUDOS</a>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface">© 2024 GORÓ DA MANSÃO. REDUÇÃO DE DANOS PARA A ELITE.</p>
+<div class="flex justify-center gap-6 text-on-surface-variant">
+<span class="material-symbols-outlined hover:text-primary transition-all cursor-pointer" data-icon="share">share</span>
+<span class="material-symbols-outlined hover:text-primary transition-all cursor-pointer" data-icon="mail">mail</span>
+<span class="material-symbols-outlined hover:text-primary transition-all cursor-pointer" data-icon="support">support</span>
+</div>
+</div>
+</footer>
+<script>
+    const toggle = document.getElementById('vibe-toggle');
+    const knob = document.getElementById('toggle-knob');
+    const labelDamage = document.getElementById('label-damage');
+    const labelParty = document.getElementById('label-party');
+    let isPartyMode = false;
+
+    toggle.addEventListener('click', () => {
+        isPartyMode = !isPartyMode;
+        if (isPartyMode) {
+            knob.style.transform = 'translateX(100%)';
+            knob.style.backgroundColor = '#fe00fe';
+            labelParty.classList.replace('text-on-surface-variant', 'text-secondary-fixed');
+            labelParty.classList.add('font-bold');
+            labelDamage.classList.replace('text-primary-fixed', 'text-on-surface-variant');
+            labelDamage.classList.remove('font-bold');
+            document.body.style.setProperty('--accent-color', '#fe00fe');
+        } else {
+            knob.style.transform = 'translateX(0)';
+            knob.style.backgroundColor = '#c3f400';
+            labelDamage.classList.replace('text-on-surface-variant', 'text-primary-fixed');
+            labelDamage.classList.add('font-bold');
+            labelParty.classList.replace('text-secondary-fixed', 'text-on-surface-variant');
+            labelParty.classList.remove('font-bold');
+            document.body.style.setProperty('--accent-color', '#c3f400');
+        }
+    });
+
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        if (currentScroll > lastScroll && currentScroll > 100) {
+            header.style.transform = 'translateY(-100%)';
+        } else {
+            header.style.transform = 'translateY(0)';
+        }
+        lastScroll = currentScroll;
+    });
+</script>
+<style>
+    @keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+</style>
+</body></html>

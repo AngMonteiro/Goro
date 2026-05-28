@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GORÓ DA MANSÃO - Arsenal de Sabores</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+        @keyframes particle { 0% { transform: translateY(0) scale(1); opacity: 0; } 50% { opacity: 0.8; } 100% { transform: translateY(-100vh) scale(0.5); opacity: 0; } }
+        .particle { position: absolute; background: white; border-radius: 50%; pointer-events: none; }
+        .chromatic-aberration-effect { text-shadow: 2px 0 #fe00fe, -2px 0 #00daf3; }
+        .glass-card { backdrop-filter: blur(12px); background: rgba(20, 20, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glow-hover:hover { box-shadow: 0 0 20px rgba(195, 244, 0, 0.6); }
+        .security-sticker { transform: rotate(-15deg); filter: drop-shadow(0 0 10px rgba(0,0,0,0.8)); }
+        body { background-color: #0e0e0e; overflow-x: hidden; }
+        .grain-bg { background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlJ3F6MBfiOqQB2JpuZvirhMA-E8ap7ys4rN6vYAldnPe4ITTEj-GXtUl18sroep4ByMS1--MzXato1u82he8-0vD_3nIBLJfYVLKcva6LyI_vuHOWeMp6TXS46i4o6R823AbaOhamJ8olZgEPZd6XAhrCWdRyQeHS_DfpBi2yRckdR26fcs_YsesSLsn3jo3kftIQfGehonx-YXgmHLuTCKBPYGPlJFie34wZb8TY6_1zL_mWXBWmyB7Yzr2Stsya7GRaNv3MWaiu'); background-repeat: repeat; opacity: 0.05; position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#004f58",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-fixed": "#001f24",
+                        "tertiary-fixed": "#9cf0ff",
+                        "secondary-fixed": "#ffd7f5",
+                        "primary-fixed-dim": "#abd600",
+                        "on-primary-container": "#556d00",
+                        "surface-bright": "#3a3939",
+                        "tertiary": "#ffffff",
+                        "secondary-container": "#fe00fe",
+                        "primary-container": "#c3f400",
+                        "primary": "#ffffff",
+                        "secondary-fixed-dim": "#ffabf3",
+                        "on-background": "#e5e2e1",
+                        "surface-tint": "#abd600",
+                        "surface-dim": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline-variant": "#444933",
+                        "on-surface-variant": "#c4c9ac",
+                        "on-secondary-fixed": "#380038",
+                        "on-error": "#690005",
+                        "surface-container": "#201f1f",
+                        "on-secondary-fixed-variant": "#810081",
+                        "inverse-primary": "#506600",
+                        "on-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#353534",
+                        "background": "#131313",
+                        "on-primary-fixed": "#161e00",
+                        "surface": "#131313",
+                        "error": "#ffb4ab",
+                        "on-tertiary": "#00363d",
+                        "on-primary": "#283500",
+                        "inverse-on-surface": "#313030",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "outline": "#8e9379",
+                        "secondary": "#ffabf3",
+                        "on-tertiary-container": "#006f7c",
+                        "inverse-surface": "#e5e2e1",
+                        "primary-fixed": "#c3f400",
+                        "tertiary-fixed-dim": "#00daf3",
+                        "on-secondary": "#5b005b",
+                        "tertiary-container": "#9cf0ff",
+                        "on-secondary-container": "#500050",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "80px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "section-gap": "160px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Anton"],
+                        "display-xl": ["Anton"],
+                        "headline-lg": ["Anton"]
+                    },
+                    "fontSize": {
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["40px", { "lineHeight": "44px", "fontWeight": "400" }],
+                        "display-xl": ["120px", { "lineHeight": "110px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-lg": ["64px", { "lineHeight": "70px", "letterSpacing": "0.02em", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="text-on-background font-body-md overflow-x-hidden">
+<div class="grain-bg"></div>
+<div class="fixed inset-0 pointer-events-none z-0" id="particle-container"></div>
+<!-- Header / TopAppBar -->
+<nav class="bg-background/80 dark:bg-background/80 backdrop-blur-xl flex justify-between items-center w-full px-margin-desktop h-24 docked full-width top-0 sticky z-50 border-b border-primary/20 bg-surface-dim shadow-[0_0_20px_rgba(195,244,0,0.3)]">
+<div class="font-display-xl text-primary dark:text-primary italic hover:text-secondary transition-colors cursor-pointer">
+        GORÓ DA MANSÃO
+    </div>
+<div class="hidden md:flex gap-10">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed border-b-2 border-primary-fixed pb-1" href="#">LOJA</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" href="#">REDUÇÃO DE DANOS</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" href="#">MODO FESTA</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" href="#">RASTREAR PEDIDO</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="bg-primary-container text-on-primary-fixed font-headline-lg-mobile text-[14px] px-6 py-2 rounded-full hover:scale-105 active:scale-95 transition-transform duration-200">
+            PEGAR O BRILHO
+        </button>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary-fixed" data-icon="shopping_cart">shopping_cart</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary" data-icon="bolt">bolt</span>
+</div>
+</div>
+</nav>
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col pt-10 bg-surface-container-highest dark:bg-surface-container-highest docked left-0 h-full w-20 md:w-80 border-r border-secondary/30 shadow-[10px_0_30px_rgba(254,0,254,0.2)] z-40 hidden lg:flex">
+<div class="px-8 mb-10">
+<div class="w-16 h-16 bg-secondary rounded-full overflow-hidden mb-4 border-2 border-primary">
+<img alt="Shark with sneakers sticker" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCElMY2afxk5PWerYo8V7J6tbtyImKmHhdjn2IpER5U-Ql6Y5fcIsk7e0zIK4vVGA2VX9soLGYaABV13w_Vf0c1sLOf-3EaImxVq3uQ8pm690B0Q9CuIVcAglXMawZqsXL1eKeKl5Rn6NpfoenqfHUxxkIEWbEnG3QYKuAXXkg_Zxt0j8yOuSr17HVZ_tyqavDNkTFUw-eoW16kf_w-cry0J-7I0XM1_-_1FV6BQfEje7sZUvGtRNFJzvGh7LK3qXSl6HwdRzZqTqp"/>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-secondary leading-none">BRAINROT MAX</h2>
+<p class="font-label-sm text-on-surface-variant opacity-70">MODO CAOS ATIVADO</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-8 py-4 text-on-surface-variant hover:translate-x-2 transition-transform hover:text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="celebration">celebration</span>
+<span class="font-headline-lg-mobile text-[18px]">A FESTA</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 bg-secondary text-on-secondary font-bold rounded-lg mx-2 chromatic-aberration-effect shadow-lg" href="#">
+<span class="material-symbols-outlined" data-icon="health_and_safety">health_and_safety</span>
+<span class="font-headline-lg-mobile text-[18px]">CONTROLE DE DANOS</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-on-surface-variant hover:translate-x-2 transition-transform hover:text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-headline-lg-mobile text-[18px]">PRODUTOS</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-on-surface-variant hover:translate-x-2 transition-transform hover:text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="sticker">sticker</span>
+<span class="font-headline-lg-mobile text-[18px]">ADESIVOS</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-on-surface-variant hover:translate-x-2 transition-transform hover:text-secondary" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-headline-lg-mobile text-[18px]">COMUNIDADE</span>
+</a>
+</nav>
+<div class="mt-auto p-8">
+<button class="w-full py-4 bg-secondary-container text-white font-headline-lg-mobile text-[16px] rounded-xl shadow-[0_0_15px_rgba(254,0,254,0.5)] hover:scale-105 transition-all">
+            PEGAR O BRILHO
+        </button>
+</div>
+</aside>
+<main class="lg:ml-80 min-h-screen relative z-10 px-6 md:px-margin-desktop py-12">
+<!-- Hero Section -->
+<header class="mb-20">
+<h1 class="font-display-xl text-headline-lg text-primary tracking-tighter mb-4 uppercase">Arsenal de Sabores</h1>
+<p class="font-body-md text-on-surface-variant max-w-2xl">Abasteça sua descida à loucura. Redução de danos de engenharia encontra o caos absoluto da noite. Escolha seu veneno.</p>
+</header>
+<!-- Filters Section -->
+<section class="mb-12 flex flex-wrap gap-4 items-center">
+<span class="font-label-sm text-primary-fixed uppercase">Nódulos de Filtro:</span>
+<button class="px-6 py-2 border border-primary-fixed text-primary-fixed font-label-sm hover:bg-primary-fixed hover:text-on-primary transition-colors">INTENSO</button>
+<button class="px-6 py-2 border border-tertiary-fixed-dim text-tertiary-fixed-dim font-label-sm hover:bg-tertiary-fixed-dim hover:text-on-tertiary transition-colors">REFRESCANTE</button>
+<button class="px-6 py-2 border border-secondary text-secondary font-label-sm hover:bg-secondary hover:text-on-secondary transition-colors">SHAPE INEXPLICÁVEL</button>
+</section>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Product 1: Pink Bottle (IMAGE_16) -->
+<div class="relative group glass-card p-6 overflow-hidden rounded-xl border-secondary/40 hover:border-secondary transition-all">
+<div class="aspect-[3/4] mb-6 relative bg-[#0a0a0a] rounded-lg flex items-center justify-center p-8">
+<img alt="Garrafa Pink Berry" class="w-full h-full object-contain opacity-90 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt1Z2SOULuFGK6orgl-O7kC13j_6xqxl-60W4YR36LSSl4kuEWFx8e6Z-2uBJM03PiCCtZy6rO-54stgwzDEwv4sLZx9rDzhWoosnafHEPx8udEhD6-AanSBH2xQvSS-KtE4ik_bF4NjTXqBD9hYhsEWhvbedeCwsqcszKu1dBnZ0FrVNj2653bk-wrH9U1LjnUVVDzu13igbZVBJMDco9ezS5xbUeL5fWDxq3TyJwq2c9BB7gYzo7UQTMTz-AopV_YD9vCTtRMUPS"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-lg-mobile text-[28px] text-white">PINK BERRY</h3>
+<span class="font-label-sm text-[#ffff00] text-[18px]">R$ 12,99</span>
+</div>
+<div class="flex gap-2 mb-6">
+<div class="px-2 py-1 border border-secondary text-secondary font-label-sm text-[10px]">ZERO AÇÚCAR</div>
+<div class="px-2 py-1 border border-secondary text-secondary font-label-sm text-[10px]">ELETRÓLITOS</div>
+</div>
+<button class="w-full py-4 bg-secondary text-on-secondary font-headline-lg-mobile text-[16px] hover:glow-hover transition-all uppercase">Adicionar ao Estoque</button>
+</div>
+<!-- Product 2: Blue Bottle (IMAGE_25) -->
+<div class="relative group glass-card p-6 overflow-hidden rounded-xl border-tertiary-fixed-dim/40 hover:border-tertiary-fixed-dim transition-all">
+<div class="aspect-[3/4] mb-6 relative bg-[#0a0a0a] rounded-lg flex items-center justify-center p-4">
+<img alt="Garrafa Blue Vodka" class="w-full h-full object-contain opacity-90 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida/ADBb0ujnnnstLBhBO0_tb_41xn2nrgMA7SxpqF56aPt8RLN0sgbMpTNfbqqkyVadk-lI1cHiPohCjK7IsLCtHU_ne91dlNfzbOlN9kV18YAF6zxMnhE5vnrzx_cha0mew2pmjD_DELWlg-pVoJD3xoTkvIwbP5Pq0duxMQhblWLq6EozKkFYZPsExkCidmPWRWJj-XwCEfy18_mAmTLTj7uDYVGAmAS_PETzZKyb6eUMfcaFZ6JFVGCJ54sTOS4M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-lg-mobile text-[28px] text-white">VODKA CAFEÍNA</h3>
+<span class="font-label-sm text-[#ffff00] text-[18px]">R$ 12,99</span>
+</div>
+<div class="flex gap-2 mb-6">
+<div class="px-2 py-1 border border-tertiary-fixed-dim text-tertiary-fixed-dim font-label-sm text-[10px]">HIDRATAÇÃO+</div>
+<div class="px-2 py-1 border border-tertiary-fixed-dim text-tertiary-fixed-dim font-label-sm text-[10px]">ED. LIMITADA</div>
+</div>
+<button class="w-full py-4 bg-tertiary-fixed-dim text-on-tertiary font-headline-lg-mobile text-[16px] hover:glow-hover transition-all uppercase">Adicionar ao Estoque</button>
+</div>
+<!-- Product 3: 6-Pack Offer with Bastão (IMAGE_8) -->
+<div class="relative group glass-card p-8 overflow-hidden rounded-xl border-primary-fixed/40 hover:border-primary-fixed transition-all bg-gradient-to-br from-surface-container-high to-black">
+<div class="absolute top-4 right-4 z-20 security-sticker w-32 md:w-40 hover:scale-110 transition-transform cursor-pointer">
+<img alt="Bastão Character" class="w-full h-auto drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOm3Ga48SDi2qdDFHKEGURzBRgQurLIvMEUWcwoPHqOPmm4SZaTXEcNUb-67ZYW9LZWmk_20ethnrk3xD-BA0dvU8d9P3sdcwQE03ELPf7k_COTuOcjl0QLvz8EQfpLOhKGcuYM20fB20C8ZMLCdlVkClkuGhA5RAG_ojXUSzTSX1ltDaFs_nYeA4c6Zdb-xYdA6yUwFgIqiwNZMWIXJBPzYW9LAfgcHVGZE-qcvWyR_hJ3-X0RHrlRBj8PBWsigR7ALWNJ7Sb9YFc"/>
+<div class="bg-primary-container text-black font-label-sm px-2 py-1 absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap shadow-lg">PROTEGIDO PELO BASTÃO</div>
+</div>
+<div class="mb-10 pt-10">
+<span class="font-label-sm text-primary-fixed mb-2 block">OFERTAS DE COMBO</span>
+<h3 class="font-headline-lg text-headline-lg leading-[0.9] text-white mb-4 uppercase">SQUAD 6-PACK</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Pack variado para a unidade absoluta. Redução máxima de danos para o final de semana que vem aí.</p>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<span class="block font-label-sm line-through opacity-50">R$ 77,94</span>
+<span class="font-headline-lg text-[48px] text-[#ffff00]">R$ 59,99</span>
+</div>
+<button class="px-10 py-6 bg-primary-fixed text-on-primary-fixed font-display-xl text-[24px] hover:scale-105 transition-all shadow-[0_0_30px_rgba(195,244,0,0.5)]">COMPRAR</button>
+</div>
+</div>
+<!-- Product 4: The Ultimate Arsenal (Mixed) -->
+<div class="relative group glass-card p-6 overflow-hidden rounded-xl border-white/20 hover:border-white transition-all xl:col-span-2">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+<div class="aspect-square bg-secondary/10 rounded-lg flex items-center justify-center p-4 border border-secondary/20">
+<img alt="Pink Mini" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt1Z2SOULuFGK6orgl-O7kC13j_6xqxl-60W4YR36LSSl4kuEWFx8e6Z-2uBJM03PiCCtZy6rO-54stgwzDEwv4sLZx9rDzhWoosnafHEPx8udEhD6-AanSBH2xQvSS-KtE4ik_bF4NjTXqBD9hYhsEWhvbedeCwsqcszKu1dBnZ0FrVNj2653bk-wrH9U1LjnUVVDzu13igbZVBJMDco9ezS5xbUeL5fWDxq3TyJwq2c9BB7gYzo7UQTMTz-AopV_YD9vCTtRMUPS"/>
+</div>
+<div class="aspect-square bg-tertiary-fixed-dim/10 rounded-lg flex items-center justify-center p-4 border border-tertiary-fixed-dim/20">
+<img alt="Blue Mini" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ujnnnstLBhBO0_tb_41xn2nrgMA7SxpqF56aPt8RLN0sgbMpTNfbqqkyVadk-lI1cHiPohCjK7IsLCtHU_ne91dlNfzbOlN9kV18YAF6zxMnhE5vnrzx_cha0mew2pmjD_DELWlg-pVoJD3xoTkvIwbP5Pq0duxMQhblWLq6EozKkFYZPsExkCidmPWRWJj-XwCEfy18_mAmTLTj7uDYVGAmAS_PETzZKyb6eUMfcaFZ6JFVGCJ54sTOS4M"/>
+</div>
+<div class="aspect-square bg-secondary/10 rounded-lg flex items-center justify-center p-4 border border-secondary/20">
+<img alt="Pink Mini" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt1Z2SOULuFGK6orgl-O7kC13j_6xqxl-60W4YR36LSSl4kuEWFx8e6Z-2uBJM03PiCCtZy6rO-54stgwzDEwv4sLZx9rDzhWoosnafHEPx8udEhD6-AanSBH2xQvSS-KtE4ik_bF4NjTXqBD9hYhsEWhvbedeCwsqcszKu1dBnZ0FrVNj2653bk-wrH9U1LjnUVVDzu13igbZVBJMDco9ezS5xbUeL5fWDxq3TyJwq2c9BB7gYzo7UQTMTz-AopV_YD9vCTtRMUPS"/>
+</div>
+<div class="aspect-square bg-tertiary-fixed-dim/10 rounded-lg flex items-center justify-center p-4 border border-tertiary-fixed-dim/20">
+<img alt="Blue Mini" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0ujnnnstLBhBO0_tb_41xn2nrgMA7SxpqF56aPt8RLN0sgbMpTNfbqqkyVadk-lI1cHiPohCjK7IsLCtHU_ne91dlNfzbOlN9kV18YAF6zxMnhE5vnrzx_cha0mew2pmjD_DELWlg-pVoJD3xoTkvIwbP5Pq0duxMQhblWLq6EozKkFYZPsExkCidmPWRWJj-XwCEfy18_mAmTLTj7uDYVGAmAS_PETzZKyb6eUMfcaFZ6JFVGCJ54sTOS4M"/>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div>
+<h3 class="font-headline-lg-mobile text-[32px] text-white uppercase">O ARSENAL DEFINITIVO</h3>
+<p class="font-body-md text-on-surface-variant">12 Sabores Variados + Pack de Adesivos Exclusivo</p>
+</div>
+<div class="text-right">
+<span class="block font-headline-lg text-[40px] text-[#ffff00]">R$ 109,99</span>
+<button class="mt-2 bg-primary text-black font-headline-lg-mobile text-[16px] px-8 py-3 rounded-full hover:bg-primary-fixed transition-colors shadow-lg">RESERVAR AGORA</button>
+</div>
+</div>
+</div>
+<!-- Single Flavor: Static (IMAGE_25 alternating) -->
+<div class="relative group glass-card p-6 overflow-hidden rounded-xl border-tertiary-fixed-dim/40 hover:border-tertiary-fixed-dim transition-all">
+<div class="aspect-[3/4] mb-6 relative bg-[#0a0a0a] rounded-lg flex items-center justify-center p-4">
+<img alt="Garrafa Blue Chaos" class="w-full h-full object-contain opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida/ADBb0ujnnnstLBhBO0_tb_41xn2nrgMA7SxpqF56aPt8RLN0sgbMpTNfbqqkyVadk-lI1cHiPohCjK7IsLCtHU_ne91dlNfzbOlN9kV18YAF6zxMnhE5vnrzx_cha0mew2pmjD_DELWlg-pVoJD3xoTkvIwbP5Pq0duxMQhblWLq6EozKkFYZPsExkCidmPWRWJj-XwCEfy18_mAmTLTj7uDYVGAmAS_PETzZKyb6eUMfcaFZ6JFVGCJ54sTOS4M"/>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-lg-mobile text-[28px] text-white">ESTÁTICA CONGELADA</h3>
+<span class="font-label-sm text-[#ffff00] text-[18px]">R$ 12,99</span>
+</div>
+<button class="w-full py-4 border-2 border-tertiary-fixed-dim text-tertiary-fixed-dim font-headline-lg-mobile text-[16px] hover:bg-tertiary-fixed-dim hover:text-on-tertiary transition-all uppercase">Ver Detalhes</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest full-width relative overflow-hidden flex flex-col items-center justify-center py-section-gap px-margin-desktop w-full border-t border-primary-fixed/10">
+<div class="font-display-xl text-surface-container-highest/50 absolute left-1/2 -translate-x-1/2 top-10 pointer-events-none scale-150 opacity-20">
+        GORÓ DA MANSÃO
+    </div>
+<div class="flex gap-12 mb-12 relative z-10">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all hover:tracking-tighter" href="#">PRIVACIDADE</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all hover:tracking-tighter" href="#">TERMOS</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all hover:tracking-tighter" href="#">REVENDA</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-all hover:tracking-tighter" href="#">LAUDOS LABORATORIAIS</a>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface relative z-10 opacity-60">
+        © 2024 GORÓ DA MANSÃO. REDUÇÃO DE DANOS PARA A ELITE.
+    </p>
+</footer>
+<!-- Dynamic Particle Effect Generation -->
+<script>
+    function createParticles() {
+        const container = document.getElementById('particle-container');
+        const particleCount = 50;
+        for (let i = 0; i < particleCount; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 4 + 1;
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            p.style.left = `${Math.random() * 100}vw`;
+            p.style.top = `${Math.random() * 100}vh`;
+            p.style.opacity = Math.random() * 0.5;
+            p.style.animation = `particle ${Math.random() * 10 + 5}s linear infinite`;
+            p.style.animationDelay = `${Math.random() * 5}s`;
+            
+            const colors = ['#c3f400', '#fe00fe', '#00daf3', '#ffffff'];
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.boxShadow = `0 0 10px ${p.style.background}`;
+            
+            container.appendChild(p);
+        }
+    }
+    createParticles();
+
+    document.querySelectorAll('.glass-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+</script>
+</body></html>

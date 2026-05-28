@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#fe00fe",
+                    "surface-container-low": "#f3f3f3",
+                    "on-primary-container": "#161e00",
+                    "outline-variant": "#c4c9ac",
+                    "surface-variant": "#e5e2e1",
+                    "inverse-surface": "#313030",
+                    "surface": "#f9f9f9",
+                    "on-primary-fixed": "#161e00",
+                    "on-secondary-fixed-variant": "#810081",
+                    "on-primary": "#ffffff",
+                    "on-surface": "#1c1b1b",
+                    "background": "#f9f9f9",
+                    "on-tertiary-container": "#001f24",
+                    "primary-fixed-dim": "#abd600",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#380038",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#006972",
+                    "inverse-on-surface": "#f3f3f3",
+                    "surface-bright": "#f9f9f9",
+                    "surface-dim": "#dadada",
+                    "on-tertiary-fixed": "#001f24",
+                    "on-surface-variant": "#444933",
+                    "outline": "#757864",
+                    "surface-container": "#eeeeee",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-background": "#1c1b1b",
+                    "on-error-container": "#410002",
+                    "surface-tint": "#506600",
+                    "primary-fixed": "#c3f400",
+                    "secondary-fixed": "#ffd7f5",
+                    "tertiary-fixed": "#9cf0ff",
+                    "on-secondary-container": "#380038",
+                    "primary": "#506600",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#004f58",
+                    "secondary-container": "#ffd7f5",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#ffabf3",
+                    "tertiary-fixed-dim": "#00daf3",
+                    "inverse-primary": "#abd600",
+                    "on-error": "#ffffff",
+                    "primary-container": "#c3f400",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "tertiary-container": "#9cf0ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e8e8e8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-desktop": "80px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "section-gap": "160px"
+            },
+            "fontFamily": {
+                    "display-xl": ["Anton"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Anton"],
+                    "headline-lg": ["Anton"]
+            },
+            "fontSize": {
+                    "display-xl": ["120px", {"lineHeight": "110px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["40px", {"lineHeight": "44px", "fontWeight": "400"}],
+                    "headline-lg": ["64px", {"lineHeight": "70px", "letterSpacing": "0.02em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f9f9f9; color: #1c1b1b; }
+        .glow-green { filter: drop-shadow(0 0 15px rgba(80, 102, 0, 0.2)); }
+        .glow-pink { filter: drop-shadow(0 0 15px rgba(254, 0, 254, 0.2)); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .marquee { white-space: nowrap; overflow: hidden; }
+        .marquee-content { display: inline-block; animation: marquee 30s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .scanline-overlay {
+            background: linear-gradient(to bottom, transparent 50%, rgba(80, 102, 0, 0.05) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .bubble {
+            position: absolute;
+            background: rgba(80, 102, 0, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 8px rgba(80, 102, 0, 0.3);
+            z-index: 5;
+        }
+        @keyframes breathing {
+            0%, 100% { box-shadow: 0 0 10px rgba(80, 102, 0, 0.1); transform: scale(1); }
+            50% { box-shadow: 0 0 25px rgba(80, 102, 0, 0.3); transform: scale(1.02); }
+        }
+        .animate-breathing { animation: breathing 3s ease-in-out infinite; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.2, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .bottle-hover:hover img {
+            filter: drop-shadow(0 0 25px rgba(80, 102, 0, 0.2));
+            transition: all 0.5s ease;
+        }
+        nav.scrolled {
+            background-color: rgba(249, 249, 249, 0.95);
+            border-bottom: 1px solid rgba(80, 102, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-transparent transition-all duration-500 backdrop-blur-0" id="main-nav">
+<a href="index.html" class="font-headline-lg text-[24px] md:text-headline-lg font-black tracking-tighter text-primary hover:opacity-80 transition-opacity">GORÓ DA MANSÃO</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-sm text-label-sm uppercase text-on-surface border-b-2 border-primary pb-1" href="produtos-ptbr.html">LOJA</a>
+<a class="font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-primary transition-colors duration-300" href="ciencia-reducao-danos-refined.html">FÓRMULA</a>
+<a class="font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-primary transition-colors duration-300" href="legado-mansao-comunidade-refined.html">LEGADO</a>
+<a class="font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-primary transition-colors duration-300" href="caixa-ohio-misterio-refined.html">FESTAS</a>
+<a class="font-label-sm text-label-sm uppercase text-[#fe00fe] hover:text-[#c3f400] transition-colors duration-300" href="home-brainrot-max-chaos-refined.html">BRAINROT</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="hidden md:block bg-primary-container text-on-primary-container font-display-xl text-[14px] px-6 py-2 uppercase hover:scale-95 duration-150 ease-in-out transition-all animate-breathing">PEGA O GLOW</button>
+<span class="material-symbols-outlined text-on-surface cursor-pointer hover:text-secondary transition-all" data-icon="shopping_cart">shopping_cart</span>
+<span class="material-symbols-outlined text-on-surface cursor-pointer hover:text-secondary transition-all" data-icon="person">person</span>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex flex-col items-center justify-center pt-24 overflow-hidden" id="hero">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface/80 to-surface z-10"></div>
+<img alt="Goró da Mansão Hero" class="w-full h-full object-cover opacity-30" src="https://lh3.googleusercontent.com/aida/ADBb0ujnnnstLBhBO0_tb_41xn2nrgMA7SxpqF56aPt8RLN0sgbMpTNfbqqkyVadk-lI1cHiPohCjK7IsLCtHU_ne91dlNfzbOlN9kV18YAF6zxMnhE5vnrzx_cha0mew2pmjD_DELWlg-pVoJD3xoTkvIwbP5Pq0duxMQhblWLq6EozKkFYZPsExkCidmPWRWJj-XwCEfy18_mAmTLTj7uDYVGAmAS_PETzZKyb6eUMfcaFZ6JFVGCJ54sTOS4M"/>
+</div>
+<div class="relative z-20 text-center px-margin-mobile max-w-5xl reveal">
+<div class="font-label-sm text-label-sm text-primary uppercase tracking-[0.3em] mb-4">MÁXIMA ENERGIA • ZERO CAFEÍNA</div>
+<h1 class="font-display-xl text-[60px] md:text-display-xl uppercase leading-[0.9] text-on-surface mb-6">O SABOOOOOOOR DA FESTA</h1>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto mb-10 text-lg">O sabor do energético original, sem a cafeína. Experiência máxima, risco zero para quem vive o lifestyle intenso.</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<a href="produtos-ptbr.html" class="inline-block text-center bg-primary-container text-on-primary-container font-display-xl text-[20px] px-12 py-4 uppercase hover:scale-105 transition-all glow-green animate-breathing">COMPRAR AGORA</a>
+<a href="ciencia-reducao-danos-refined.html" class="inline-block text-center border-2 border-secondary text-secondary font-display-xl text-[20px] px-12 py-4 uppercase hover:bg-secondary/5 transition-all">VER FÓRMULA</a>
+</div>
+</div>
+<!-- Marquee Ticker -->
+<div class="absolute bottom-10 w-full marquee bg-surface-container py-4 border-y border-outline-variant/30">
+<div class="marquee-content flex gap-12 font-label-sm text-label-sm text-on-surface-variant items-center">
+<span>TECNOLOGIA DE REDUÇÃO de DANOS</span> <span>•</span>
+<span>ZERO AÇÚCAR</span> <span>•</span>
+<span>ZERO CAFEÍNA</span> <span>•</span>
+<span>DNA SABOR DE FESTA</span> <span>•</span>
+<span>VIBE MÁXIMA</span> <span>•</span>
+<span>TECNOLOGIA DE REDUÇÃO de DANOS</span> <span>•</span>
+<span>ZERO AÇÚCAR</span> <span>•</span>
+<span>ZERO CAFEÍNA</span> <span>•</span>
+<span>DNA SABOR DE FESTA</span> <span>•</span>
+<span>VIBE MÁXIMA</span>
+</div>
+</div>
+</header>
+<!-- Comparison Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto reveal">
+<div class="text-center mb-24">
+<h2 class="font-display-xl text-[48px] md:text-headline-lg uppercase text-on-surface">POR QUE O GORÓ?</h2>
+<div class="h-1 w-24 bg-primary mx-auto mt-4"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch">
+<!-- Side 1 -->
+<div class="bg-surface p-8 md:p-12 border border-error/30 relative overflow-hidden group reveal">
+<div class="absolute top-4 right-4 text-error opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="warning">warning</span>
+</div>
+<h3 class="font-display-xl text-[32px] text-error mb-8 uppercase italic">O RISCO TRADICIONAL</h3>
+<ul class="space-y-6 relative z-10">
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-error" data-icon="close">close</span>
+<p class="font-body-md text-on-surface-variant">Taquicardia severa ao misturar álcool e taurina.</p>
+</li>
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-error" data-icon="close">close</span>
+<p class="font-body-md text-on-surface-variant">Mascaramento da embriaguez, levando ao consumo excessivo.</p>
+</li>
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-error" data-icon="close">close</span>
+<p class="font-body-md text-on-surface-variant">Insônia pós-festa e "crash" de energia brutal.</p>
+</li>
+</ul>
+<div class="mt-12 pt-8 border-t border-outline-variant/20">
+<span class="font-label-sm text-error uppercase">STATUS: PERIGOSO</span>
+</div>
+</div>
+<!-- Side 2 -->
+<div class="bg-surface p-8 md:p-12 border border-primary/30 relative overflow-hidden glow-green reveal">
+<div class="absolute top-4 right-4 text-primary opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="verified_user">verified_user</span>
+</div>
+<h3 class="font-display-xl text-[32px] text-primary mb-8 uppercase italic">A CIÊNCIA GORÓ</h3>
+<ul class="space-y-6 relative z-10">
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<p class="font-body-md text-on-surface-variant">Sem cafeína: Curta o sabor sem sobrecarregar o coração.</p>
+</li>
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<p class="font-body-md text-on-surface-variant">Fórmula Damage Reduction focada em bem-estar real.</p>
+</li>
+<li class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+<p class="font-body-md text-on-surface-variant">Sabor idêntico ao original para não quebrar a vibe da noite.</p>
+</li>
+</ul>
+<div class="mt-12 pt-8 border-t border-outline-variant/20">
+<span class="font-label-sm text-primary uppercase">STATUS: SEGURO &amp; PRONTO PRA FESTA</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Showcase Grid -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="flex justify-between items-end mb-16 reveal">
+<h2 class="font-display-xl text-[48px] md:text-headline-lg uppercase text-on-surface">NOSSAS VARIAÇÕES</h2>
+<a class="font-label-sm text-label-sm text-secondary uppercase hover:tracking-widest transition-all mb-4" href="#">VER TUDO</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Card 1 - Pink -->
+<div class="group relative bg-surface-container-high aspect-[3/4] overflow-hidden reveal bottle-hover card-bubbles">
+<img alt="Pink Goró Bottle" class="w-full h-full object-contain p-8 transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl-3x4RnJr8Rya-JKQPqjuDqkAH483_ZCDvNP_y1mootOQPicua0hH4edr7hmC8LIX8U3txPcWtFbPOr_qXt3NVQPlK5RM9l2kvFlDixwCTn62hAs920-V7ZDiU781jKxT6EoFcA0TXzYs7fHtGlQh6KbrUGLNyAjt_CgwRGp04B6j5JBDAW3lJFQI82XQp8KkB1EetlfBioPzMtn5U793GOAL8kgCVdKGr-aBJJ0KjGg2ZxTSM0eiB7hyHiMmSehtyCHplE7MHLvK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+<span class="font-label-sm text-label-sm text-secondary uppercase mb-2">Edição Limitada</span>
+<h3 class="font-display-xl text-[28px] text-on-surface uppercase mb-4">COLORS BERRY</h3>
+<button class="bg-secondary text-white font-label-sm py-2 px-6 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">ADICIONAR</button>
+</div>
+<div class="absolute inset-0 scanline-overlay opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Card 2 - Blue -->
+<div class="group relative bg-surface-container-high aspect-[3/4] overflow-hidden reveal bottle-hover card-bubbles">
+<img alt="Blue Goró Bottle" class="w-full h-full object-contain p-8 transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida/ADBb0ujnnnstLBhBO0_tb_41xn2nrgMA7SxpqF56aPt8RLN0sgbMpTNfbqqkyVadk-lI1cHiPohCjK7IsLCtHU_ne91dlNfzbOlN9kV18YAF6zxMnhE5vnrzx_cha0mew2pmjD_DELWlg-pVoJD3xoTkvIwbP5Pq0duxMQhblWLq6EozKkFYZPsExkCidmPWRWJj-XwCEfy18_mAmTLTj7uDYVGAmAS_PETzZKyb6eUMfcaFZ6JFVGCJ54sTOS4M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+<span class="font-label-sm text-label-sm text-primary uppercase mb-2">Original DNA</span>
+<h3 class="font-display-xl text-[28px] text-on-surface uppercase mb-4">VODKA VIBE</h3>
+<button class="bg-primary text-white font-label-sm py-2 px-6 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">ADICIONAR</button>
+</div>
+<div class="absolute inset-0 scanline-overlay opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Card 3 - Pink -->
+<div class="group relative bg-surface-container-high aspect-[3/4] overflow-hidden reveal bottle-hover card-bubbles">
+<img alt="Pink Goró Bottle" class="w-full h-full object-contain p-8 transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl-3x4RnJr8Rya-JKQPqjuDqkAH483_ZCDvNP_y1mootOQPicua0hH4edr7hmC8LIX8U3txPcWtFbPOr_qXt3NVQPlK5RM9l2kvFlDixwCTn62hAs920-V7ZDiU781jKxT6EoFcA0TXzYs7fHtGlQh6KbrUGLNyAjt_CgwRGp04B6j5JBDAW3lJFQI82XQp8KkB1EetlfBioPzMtn5U793GOAL8kgCVdKGr-aBJJ0KjGg2ZxTSM0eiB7hyHiMmSehtyCHplE7MHLvK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+<span class="font-label-sm text-label-sm text-secondary uppercase mb-2">Festivais</span>
+<h3 class="font-display-xl text-[28px] text-on-surface uppercase mb-4">PINK BLAST</h3>
+<button class="bg-secondary text-white font-label-sm py-2 px-6 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">ADICIONAR</button>
+</div>
+<div class="absolute inset-0 scanline-overlay opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Card 4 - Blue -->
+<div class="group relative bg-surface-container-high aspect-[3/4] overflow-hidden reveal bottle-hover card-bubbles">
+<img alt="Blue Goró Bottle" class="w-full h-full object-contain p-8 transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida/ADBb0ujnnnstLBhBO0_tb_41xn2nrgMA7SxpqF56aPt8RLN0sgbMpTNfbqqkyVadk-lI1cHiPohCjK7IsLCtHU_ne91dlNfzbOlN9kV18YAF6zxMnhE5vnrzx_cha0mew2pmjD_DELWlg-pVoJD3xoTkvIwbP5Pq0duxMQhblWLq6EozKkFYZPsExkCidmPWRWJj-XwCEfy18_mAmTLTj7uDYVGAmAS_PETzZKyb6eUMfcaFZ6JFVGCJ54sTOS4M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent p-8 flex flex-col justify-end">
+<span class="font-label-sm text-label-sm text-primary uppercase mb-2">Premium</span>
+<h3 class="font-display-xl text-[28px] text-on-surface uppercase mb-4">ICE ZERO</h3>
+<button class="bg-primary text-white font-label-sm py-2 px-6 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">ADICIONAR</button>
+</div>
+<div class="absolute inset-0 scanline-overlay opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-section-gap relative overflow-hidden bg-surface-container-lowest reveal">
+<div class="absolute inset-0 opacity-5">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,rgba(80,102,0,0.4)_0,transparent_70%)]"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto text-center px-margin-mobile">
+<h2 class="font-display-xl text-[40px] md:text-display-xl uppercase text-on-surface leading-tight mb-8">PRONTO PARA O SHAPE INEXPLICÁVEL?</h2>
+<p class="font-body-md text-on-surface-variant mb-12 text-xl">Não sacrifique sua performance nem sua noite. Escolha a redução de danos. Escolha a Mansão.</p>
+<button class="bg-primary-container text-on-primary-container font-display-xl text-[24px] px-16 py-6 uppercase hover:scale-110 transition-all glow-green animate-breathing">GARANTA O SEU AGORA</button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-section-gap bg-surface border-t border-outline-variant/30 reveal">
+<div class="flex flex-col items-center gap-8 max-w-7xl mx-auto px-margin-desktop text-center">
+<div class="font-display-xl text-[60px] md:text-[120px] text-on-surface opacity-10 select-none">GORÓ DA MANSÃO</div>
+<div class="flex flex-wrap justify-center gap-10">
+<a class="font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-secondary transition-all hover:tracking-widest duration-500" href="#">TERMOS</a>
+<a class="font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-secondary transition-all hover:tracking-widest duration-500" href="#">ENTREGA</a>
+<a class="font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-secondary transition-all hover:tracking-widest duration-500" href="#">RELATÓRIO DE DANOS</a>
+<a class="font-label-sm text-label-sm uppercase text-on-surface-variant hover:text-secondary transition-all hover:tracking-widest duration-500" href="#">REVENDA</a>
+</div>
+<div class="flex gap-6 mt-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-all" data-icon="share">share</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-all" data-icon="mail">mail</span>
+</div>
+<p class="font-label-sm text-label-sm uppercase text-on-surface-variant/60 mt-12">© 2024 GORÓ DA MANSÃO. EM BUSCA DO SHAPE INEXPLICÁVEL.</p>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Particle System (Bubbles)
+        function createBubble(container) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            
+            const size = Math.random() * 4 + 2;
+            const startPos = Math.random() * 100;
+            const duration = Math.random() * 3 + 2;
+            const delay = Math.random() * 5;
+
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${startPos}%`;
+            bubble.style.bottom = `-10px`;
+            bubble.style.opacity = (Math.random() * 0.3 + 0.1).toString();
+            
+            container.appendChild(bubble);
+
+            const animation = bubble.animate([
+                { transform: `translateY(0) scale(1)`, opacity: bubble.style.opacity },
+                { transform: `translateY(-${container.offsetHeight}px) scale(1.5)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                delay: delay * 1000,
+                easing: 'linear'
+            });
+
+            animation.onfinish = () => {
+                bubble.remove();
+                createBubble(container);
+            };
+        }
+
+        const bubbleContainers = [document.getElementById('hero'), ...document.querySelectorAll('.card-bubbles')];
+        bubbleContainers.forEach(container => {
+            const count = container.id === 'hero' ? 30 : 8;
+            for(let i = 0; i < count; i++) {
+                setTimeout(() => createBubble(container), Math.random() * 3000);
+            }
+        });
+
+        // 2. Reveal Observer
+        const observerOptions = { threshold: 0.1 };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 3. Nav Scroll
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled', 'backdrop-blur-xl', 'py-3');
+                nav.classList.remove('bg-transparent', 'backdrop-blur-0', 'py-4');
+            } else {
+                nav.classList.remove('scrolled', 'backdrop-blur-xl', 'py-3');
+                nav.classList.add('bg-transparent', 'backdrop-blur-0', 'py-4');
+            }
+        });
+    });
+</script>
+</body></html>

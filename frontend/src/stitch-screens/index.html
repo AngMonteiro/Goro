@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Goró Mansão Disruptive - Menu de Telas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(195, 244, 0, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(254, 0, 254, 0.05) 0%, transparent 40%);
+        }
+
+        .glow-green:hover {
+            box-shadow: 0 0 30px rgba(195, 244, 0, 0.35);
+            border-color: #c3f400;
+        }
+
+        .glow-pink:hover {
+            box-shadow: 0 0 30px rgba(254, 0, 254, 0.35);
+            border-color: #fe00fe;
+        }
+
+        .glow-blue:hover {
+            box-shadow: 0 0 30px rgba(0, 218, 243, 0.35);
+            border-color: #00daf3;
+        }
+
+        .font-anton {
+            font-family: 'Anton', sans-serif;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .scanline-overlay {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.3) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .pulse-light {
+            animation: pulse-glow 3s infinite;
+        }
+
+        .sharp-card {
+            border-radius: 0px !important;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden relative">
+    <div class="absolute inset-0 scanline-overlay z-10 opacity-30"></div>
+
+    <!-- Header -->
+    <header
+        class="relative z-20 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md px-6 py-4 md:px-12 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-3 h-3 bg-[#c3f400] animate-ping rounded-full"></div>
+            <span class="font-anton text-2xl md:text-3xl tracking-tighter text-[#c3f400]">GORÓ DA MANSÃO</span>
+        </div>
+        <span
+            class="font-mono text-xs uppercase tracking-widest text-[#fe00fe] px-3 py-1 border border-[#fe00fe]/30 bg-[#fe00fe]/10">STITCH
+            LOCAL COMPANION</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-20 flex-grow max-w-7xl mx-auto w-full px-6 py-12 md:py-20 flex flex-col justify-center">
+        <div class="text-center mb-16 max-w-3xl mx-auto">
+            <h1 class="font-anton text-5xl md:text-7xl uppercase leading-none tracking-tight text-white mb-6">
+                DISRUPTIVE <span class="text-[#c3f400]">E-COMMERCE</span>
+            </h1>
+            <p class="text-zinc-400 text-lg md:text-xl font-light">
+                Explore o universo de redução de danos da Mansão Disruptiva. Navegue abaixo pelas telas importadas do
+                Stitch totalmente conectadas e interativas.
+            </p>
+        </div>
+
+        <!-- Grid of Screens -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Home Page BR -->
+            <a href="home-page-ptbr.html"
+                class="sharp-card group relative bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between h-72 glow-green">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="font-mono text-xs text-[#c3f400] bg-[#c3f400]/10 px-2.5 py-1 border border-[#c3f400]/20">DESKTOP</span>
+                        <span
+                            class="material-symbols-outlined text-[#c3f400] group-hover:translate-x-1 transition-transform"
+                            data-icon="arrow_forward">arrow_forward</span>
+                    </div>
+                    <h2 class="font-anton text-3xl text-white uppercase mb-2 tracking-wide">HOME PAGE (PT-BR)</h2>
+                    <p class="text-zinc-400 text-sm">A vitrine principal de alta energia da Mansão Disruptiva.</p>
+                </div>
+                <div class="border-t border-zinc-800/80 pt-4 mt-4 font-mono text-xs text-zinc-500">
+                    FICHEIRO: home-page-ptbr.html
+                </div>
+            </a>
+
+            <!-- Home Brainrot Max Chaos -->
+            <a href="home-brainrot-max-chaos-refined.html"
+                class="sharp-card group relative bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between h-72 glow-pink">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="font-mono text-xs text-[#fe00fe] bg-[#fe00fe]/10 px-2.5 py-1 border border-[#fe00fe]/20">BRAINROT
+                            EDITION</span>
+                        <span
+                            class="material-symbols-outlined text-[#fe00fe] group-hover:translate-x-1 transition-transform"
+                            data-icon="arrow_forward">arrow_forward</span>
+                    </div>
+                    <h2 class="font-anton text-3xl text-white uppercase mb-2 tracking-wide">BRAINROT CHAOS</h2>
+                    <p class="text-zinc-400 text-sm">A versão lendária com humor e memes da cultura de internet.</p>
+                </div>
+                <div class="border-t border-zinc-800/80 pt-4 mt-4 font-mono text-xs text-zinc-500">
+                    FICHEIRO: home-brainrot-max-chaos-refined.html
+                </div>
+            </a>
+
+            <!-- Produtos -->
+            <a href="produtos-ptbr.html"
+                class="sharp-card group relative bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between h-72 glow-blue">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="font-mono text-xs text-[#00daf3] bg-[#00daf3]/10 px-2.5 py-1 border border-[#00daf3]/20">LOJA</span>
+                        <span
+                            class="material-symbols-outlined text-[#00daf3] group-hover:translate-x-1 transition-transform"
+                            data-icon="arrow_forward">arrow_forward</span>
+                    </div>
+                    <h2 class="font-anton text-3xl text-white uppercase mb-2 tracking-wide">LOJA DE BEBIDAS</h2>
+                    <p class="text-zinc-400 text-sm">O arsenal completo dos energéticos e sabores exclusivos.</p>
+                </div>
+                <div class="border-t border-zinc-800/80 pt-4 mt-4 font-mono text-xs text-zinc-500">
+                    FICHEIRO: produtos-ptbr.html
+                </div>
+            </a>
+
+            <!-- Ciência -->
+            <a href="ciencia-reducao-danos-refined.html"
+                class="sharp-card group relative bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between h-72 glow-green">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="font-mono text-xs text-[#c3f400] bg-[#c3f400]/10 px-2.5 py-1 border border-[#c3f400]/20">CIÊNCIA</span>
+                        <span
+                            class="material-symbols-outlined text-[#c3f400] group-hover:translate-x-1 transition-transform"
+                            data-icon="arrow_forward">arrow_forward</span>
+                    </div>
+                    <h2 class="font-anton text-3xl text-white uppercase mb-2 tracking-wide">REDUÇÃO DE DANOS</h2>
+                    <p class="text-zinc-400 text-sm">Como desenvolvemos sabor máximo com risco cardíaco zero.</p>
+                </div>
+                <div class="border-t border-zinc-800/80 pt-4 mt-4 font-mono text-xs text-zinc-500">
+                    FICHEIRO: ciencia-reducao-danos-refined.html
+                </div>
+            </a>
+
+            <!-- Caixa Ohio -->
+            <a href="caixa-ohio-misterio-refined.html"
+                class="sharp-card group relative bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between h-72 glow-pink">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="font-mono text-xs text-[#fe00fe] bg-[#fe00fe]/10 px-2.5 py-1 border border-[#fe00fe]/20">MISTÉRIO</span>
+                        <span
+                            class="material-symbols-outlined text-[#fe00fe] group-hover:translate-x-1 transition-transform"
+                            data-icon="arrow_forward">arrow_forward</span>
+                    </div>
+                    <h2 class="font-anton text-3xl text-white uppercase mb-2 tracking-wide">CAIXA DO OHIO</h2>
+                    <p class="text-zinc-400 text-sm">A lendária caixa misteriosa Disruptiva cheia de surpresas.</p>
+                </div>
+                <div class="border-t border-zinc-800/80 pt-4 mt-4 font-mono text-xs text-zinc-500">
+                    FICHEIRO: caixa-ohio-misterio-refined.html
+                </div>
+            </a>
+
+            <!-- Comunidade Refined -->
+            <a href="legado-mansao-comunidade-refined.html"
+                class="sharp-card group relative bg-zinc-900 border border-zinc-800 p-8 flex flex-col justify-between h-72 glow-blue">
+                <div>
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="font-mono text-xs text-[#00daf3] bg-[#00daf3]/10 px-2.5 py-1 border border-[#00daf3]/20">COMUNIDADE</span>
+                        <span
+                            class="material-symbols-outlined text-[#00daf3] group-hover:translate-x-1 transition-transform"
+                            data-icon="arrow_forward">arrow_forward</span>
+                    </div>
+                    <h2 class="font-anton text-3xl text-white uppercase mb-2 tracking-wide">LEGADO DA MANSÃO</h2>
+                    <p class="text-zinc-400 text-sm">Conecte-se com a elite disruptiva e veja as fotos históricas.</p>
+                </div>
+                <div class="border-t border-zinc-800/80 pt-4 mt-4 font-mono text-xs text-zinc-500">
+                    FICHEIRO: legado-mansao-comunidade-refined.html
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="relative z-20 border-t border-zinc-900 bg-zinc-950 py-6 text-center text-xs text-zinc-500 font-mono uppercase tracking-widest">
+        © 2026 GORÓ DA MANSÃO • DESENVOLVIDO COM GOOGLE STITCH E ANTIGRAVITY
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GORÓ DA MANSÃO | COMMUNITY LEGACY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-fixed-variant": "#004f58",
+                "surface-container-high": "#2a2a2a",
+                "on-tertiary-fixed": "#001f24",
+                "tertiary-fixed": "#9cf0ff",
+                "secondary-fixed": "#ffd7f5",
+                "primary-fixed-dim": "#abd600",
+                "on-primary-container": "#556d00",
+                "surface-bright": "#3a3939",
+                "tertiary": "#ffffff",
+                "secondary-container": "#fe00fe",
+                "primary-container": "#c3f400",
+                "primary": "#ffffff",
+                "secondary-fixed-dim": "#ffabf3",
+                "on-background": "#e5e2e1",
+                "surface-tint": "#abd600",
+                "surface-dim": "#131313",
+                "surface-container-low": "#1c1b1b",
+                "surface-container-lowest": "#0e0e0e",
+                "outline-variant": "#444933",
+                "on-surface-variant": "#c4c9ac",
+                "on-secondary-fixed": "#380038",
+                "on-error": "#690005",
+                "surface-container": "#201f1f",
+                "on-secondary-fixed-variant": "#810081",
+                "inverse-primary": "#506600",
+                "on-surface": "#e5e2e1",
+                "error-container": "#93000a",
+                "surface-container-highest": "#353534",
+                "background": "#131313",
+                "on-primary-fixed": "#161e00",
+                "surface": "#131313",
+                "error": "#ffb4ab",
+                "on-tertiary": "#00363d",
+                "on-primary": "#283500",
+                "inverse-on-surface": "#313030",
+                "surface-variant": "#353534",
+                "on-primary-fixed-variant": "#3c4d00",
+                "outline": "#8e9379",
+                "secondary": "#ffabf3",
+                "on-tertiary-container": "#006f7c",
+                "inverse-surface": "#e5e2e1",
+                "primary-fixed": "#c3f400",
+                "tertiary-fixed-dim": "#00daf3",
+                "on-secondary": "#5b005b",
+                "tertiary-container": "#9cf0ff",
+                "on-secondary-container": "#500050",
+                "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-desktop": "80px",
+                "gutter": "24px",
+                "unit": "8px",
+                "section-gap": "160px",
+                "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                "body-md": ["Hanken Grotesk"],
+                "label-sm": ["JetBrains Mono"],
+                "headline-lg-mobile": ["Anton"],
+                "display-xl": ["Anton"],
+                "headline-lg": ["Anton"]
+            },
+            "fontSize": {
+                "body-md": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                "headline-lg-mobile": ["40px", {"lineHeight": "44px", "fontWeight": "400"}],
+                "display-xl": ["120px", {"lineHeight": "110px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                "headline-lg": ["64px", {"lineHeight": "70px", "letterSpacing": "0.02em", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .chromatic-aberration-effect {
+            text-shadow: 2px 0 #fe00fe, -2px 0 #00daf3;
+        }
+        .glow-border {
+            box-shadow: 0 0 15px rgba(195, 244, 0, 0.4);
+        }
+        .sticker-card:hover {
+            transform: rotate(5deg) scale(1.1);
+            filter: drop-shadow(0 0 10px #ffabf3);
+        }
+        .bg-noise {
+            background-image: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+            opacity: 0.05;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .mansao-gradient {
+            background: linear-gradient(180deg, rgba(19,19,19,0) 0%, rgba(195,244,0,0.1) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- Top Navigation Anchor -->
+<header class="bg-background/80 dark:bg-background/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-primary/20 bg-surface-dim shadow-[0_0_20px_rgba(195,244,0,0.3)] flex justify-between items-center w-full px-margin-desktop h-24">
+<div class="font-display-xl text-primary dark:text-primary italic hover:text-secondary transition-colors cursor-pointer" style="font-size: 32px; line-height: 1;">
+            GORÓ DA MANSÃO
+        </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" href="#">SHOP</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" href="#">HARM REDUCTION</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-primary transition-all" href="#">PARTY MODE</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed border-b-2 border-primary-fixed pb-1" href="#">COMMUNITY</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">shopping_cart</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">bolt</span>
+</div>
+<button class="bg-primary-fixed text-on-primary-fixed font-headline-lg px-6 py-2 text-sm uppercase tracking-tighter hover:bg-primary transition-all scale-105 active:scale-95 duration-200">
+                GET THE GLOW
+            </button>
+</div>
+</header>
+<main class="relative">
+<div class="absolute inset-0 bg-noise pointer-events-none"></div>
+<!-- Hero Section: Community Legacy -->
+<section class="relative min-h-[90vh] flex flex-col items-center justify-center text-center px-margin-desktop overflow-hidden mansao-gradient">
+<div class="z-10 max-w-5xl">
+<span class="font-label-sm text-label-sm text-primary-fixed bg-on-primary-fixed/20 px-4 py-1 rounded-full mb-6 inline-block tracking-widest uppercase">The inner circle</span>
+<h1 class="font-display-xl text-display-xl uppercase italic leading-none mb-8 chromatic-aberration-effect">
+                    COMMUNITY<br/>LEGACY
+                </h1>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto mb-12">
+                    Where the elite survivors of the mansion gather. This is the official archive of the chaos, the gains, and the damage reduction that keeps the party alive.
+                </p>
+<div class="flex gap-4 justify-center">
+<button class="bg-primary-fixed text-on-primary-fixed font-headline-lg px-10 py-4 text-xl hover:bg-secondary hover:text-on-secondary transition-all transform hover:-skew-x-12">JOIN THE SQUAD</button>
+<button class="border border-secondary text-secondary font-headline-lg px-10 py-4 text-xl hover:bg-secondary/10 transition-all transform hover:skew-x-12">VIEW HALL OF FAME</button>
+</div>
+</div>
+<!-- Atmospheric background elements -->
+<div class="absolute -bottom-20 -left-20 w-96 h-96 bg-primary-fixed/10 blur-[120px] rounded-full"></div>
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-secondary/10 blur-[120px] rounded-full"></div>
+</section>
+<!-- Bento Grid: Hall of Fame -->
+<section class="py-section-gap px-margin-desktop">
+<h2 class="font-headline-lg text-headline-lg mb-16 uppercase italic">HALL OF FAME</h2>
+<div class="grid grid-cols-1 md:grid-cols-12 grid-rows-2 gap-4 h-[1000px]">
+<!-- Big Main Card -->
+<div class="md:col-span-8 md:row-span-2 relative group overflow-hidden rounded-xl bg-surface-container-high border border-outline/20">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="A powerful, high-contrast lifestyle photograph of a group of muscular fitness influencers at a luxury night party. They are posing confidently in a dark, atmospheric setting illuminated by intense neon green and pink overhead lights. The mood is gritty yet premium, reflecting the aggressive fitness and nightlife fusion of the brand. Fine mist and deep shadows add a cinematic, energetic quality to the scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMfc9WtHZ98MsX6HeAe3iAzIKSukgmOYBKuBByFNJTDNgAZ3pEHpdPMK90IY7C-fJ1R1W1dPRPAqMYoCgpSOz2R7ctEZR9xcRwRynCIiePnb-e6ZAA-e3cSTKhTyEhBfmKeTCZN8GtCS-ZnRjybM2usrje85kRJ50kVmKxiyy72d1mgkjNKQBXG7uBLeyDEGCpYZq1_FkmlG9T94JGxiG32C3g1ir1wbuuPWEcv0oZoGUhXLq2MYtGvC_K8Cq01ttu6ogo4JGlfazM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-10 left-10 z-10">
+<span class="font-label-sm text-label-sm text-primary-fixed block mb-2">FOUNDER LEGACY</span>
+<h3 class="font-headline-lg text-headline-lg leading-tight">TOGURO &amp; THE SQUAD</h3>
+<p class="text-on-surface-variant font-body-md mt-4 max-w-md">Setting the blueprint for the Mansão lifestyle since Day 1. Unapologetic intensity.</p>
+</div>
+</div>
+<!-- Secondary Cards -->
+<div class="md:col-span-4 md:row-span-1 relative group overflow-hidden rounded-xl bg-surface-container-high border border-outline/20">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="A close-up shot of an elite athlete performing an intense nighttime workout in a high-end gym. The scene is lit with striking blue and pink neon light strips that cast long, dramatic shadows. Sweat glistens on their skin, and the background shows blurred high-tech fitness equipment. The aesthetic is cyber-minimalist, focused on raw performance and aesthetic perfection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8r7hyWZHKtCGa6WS97xEVUpOq8WFZ3_UvOQKJg0DlI-wWumoEVVyIZs4S71GIm9e_WJzE2Wx3S-4rwApXNzFNUaXQ5Nanjo4dOm0rzhy-ERTs9WEwXmWr-0VgTO-oauc6OPS67qeRAFg0DBI41KnksyBHUn1LTCpG9aKZumU4lTLNWTMhFy0fuejqTXV_kifPd4uUKcWkgqi_eBMZTHfdXNMSsHA8ukhd61BU6MIKqGjZdVaCSVx_N7x_2NRnmegGYeismRz0Jcko"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile text-secondary">PEAK PERFORMANCE</h4>
+</div>
+</div>
+<div class="md:col-span-4 md:row-span-1 relative group overflow-hidden rounded-xl bg-surface-container-high border border-outline/20">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="An expansive view of a luxury rooftop party at night with a glowing pool and futuristic architecture. The sky is a deep indigo, and the scene is punctuated by sharp beams of electric green light and violet ambient glows. Stylish people are seen in silhouette, creating a sense of exclusivity and high-energy nightlife. The image is crisp, modern, and high-fashion in its composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtToWuk4cN7m_eqyeq4O-2pF8Rbmrm1KJEZ9Xn_-xw3vVs4e9A_yrxcSnKqIRLfhIPkYysij6e_khq8awoegPTCucI3wGcfDgKSZ-1Ju_nSmPquP4K_ALtH9COwrUltdJ6ohF9UXW6A7G1Fa7Pty0ICDAh426ZJAo2_Taa5wZYRTx7ObTJZgt7KvS1iMeQNXeNa7IPiOjugqgmZF9LeWNmK0HXOSgUL9tE6WKwDXNvbjYSD1no466hxfiZ3ANclScE9FCc1XPz97Xk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent"></div>
+<div class="absolute bottom-6 left-6">
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile text-primary-fixed">MANSÃO VIBES</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- Sticker Wall: Brainrot Mode -->
+<section class="py-section-gap bg-surface-container-lowest relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-secondary to-transparent"></div>
+<div class="px-margin-desktop text-center mb-24">
+<h2 class="font-display-xl text-display-xl italic uppercase chromatic-aberration-effect mb-4">BRAINROT<br/>STICKER WALL</h2>
+<p class="font-label-sm text-label-sm text-secondary tracking-[0.3em] uppercase">COLLECT ALL CHAOS MODE ENTITIES</p>
+</div>
+<div class="flex flex-wrap justify-center gap-12 px-margin-desktop">
+<!-- Sticker Item 1 -->
+<div class="sticker-card transition-all duration-300 cursor-help flex flex-col items-center">
+<div class="w-64 h-64 bg-surface-container-high rounded-full p-8 flex items-center justify-center border-4 border-dashed border-primary/20 hover:border-primary transition-colors">
+<img alt="Shark sticker" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUPGRRBxXckZxl26n0WtmJsjOUDXT8YPkIaTbB8yIjSIFKzvh3WF-tHoqaK8436NhBPTO7ckF_RVA1wB_pBhsLkT-5pP4O3A896WvJJOH49O8FxPnohwRFE_GpubreIpONTAUTzIhXxhu7MBOQILiD9lrym9DVqhelL8H3vbyLnDz_zOtLelINihoDwKFkYmPRvD9AmSoS2VIjCnG5--8rSp7GVBNdt0P1a1aKhy3jXLvtrwsiHCDwNHMAvGBCp1LAzGFvKGzMQFQN"/>
+</div>
+<span class="font-label-sm text-label-sm mt-6 text-on-surface-variant">ID: SHARK_67_FAST</span>
+</div>
+<!-- Sticker Item 2 -->
+<div class="sticker-card transition-all duration-300 cursor-help flex flex-col items-center mt-12">
+<div class="w-64 h-64 bg-surface-container-high rounded-full p-8 flex items-center justify-center border-4 border-dashed border-secondary/20 hover:border-secondary transition-colors">
+<img alt="Bat man sticker" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxa9b4m_DXSIAYrjimbijVPBmlmqlygEL_hlmakjy3bb02o00Wa6h-rICp_ITMRjoBXNuL33k2dn1jCOPxj5V6_g2R9rMgykc4ygIs282p_rgcmZ-NvLTG-tT-Pgwj7ofq-1z8Haf9XnJBQ8yuuiFPdVTJwWZ2NM9ceEL0egamFLRiUm7cPR43RLmUwD1XVDghT0BdhsOFHF0lHyYGy3cX6aQrv6wZvsgtw1wkeEu53x9D3tr6wRxUxkxiSmiD4_j5uTK4e15jWyRz"/>
+</div>
+<span class="font-label-sm text-label-sm mt-6 text-on-surface-variant">ID: BAT_ENTITY_LEGACY</span>
+</div>
+<!-- Sticker Item 3 -->
+<div class="sticker-card transition-all duration-300 cursor-help flex flex-col items-center">
+<div class="w-64 h-64 bg-surface-container-high rounded-full p-8 flex items-center justify-center border-4 border-dashed border-on-tertiary-container/20 hover:border-on-tertiary-container transition-colors">
+<img alt="Chair mouth sticker" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE-tGWcnEFE74LkZvqFrvodEDHbKGuKq1lJx9LE7K_i7qs_PuBYj7NBaENkbiwAQHZST93o-W_zueS7yOeAY4bvUDKhv1AaWVzTmuyTaERA0ZDDUdrABuC_Hau9wfDsYGt2LAP3oEPyq4U9xCFealRrAOQpr1YKrpmK5QBZ-sqrPpSc1lHBOe2u5nfdYnvbwD19EM1HZWANpMFAO8LQDz2THl97HT3k-tfHUJm9_j94N7JEJ0Sz4LLkHf_Aws8_O9jq_3KqDHO_0ah"/>
+</div>
+<span class="font-label-sm text-label-sm mt-6 text-on-surface-variant">ID: CHAIR_FEAST_V2</span>
+</div>
+<!-- Sticker Item 4 -->
+<div class="sticker-card transition-all duration-300 cursor-help flex flex-col items-center mt-12">
+<div class="w-64 h-64 bg-surface-container-high rounded-full p-8 flex items-center justify-center border-4 border-dashed border-primary-fixed/20 hover:border-primary-fixed transition-colors">
+<img alt="Brainrot crew sticker" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlJ3F6MBfiOqQB2JpuZvirhMA-E8ap7ys4rN6vYAldnPe4ITTEj-GXtUl18sroep4ByMS1--MzXato1u82he8-0vD_3nIBLJfYVLKcva6LyI_vuHOWeMp6TXS46i4o6R823AbaOhamJ8olZgEPZd6XAhrCWdRyQeHS_DfpBi2yRckdR26fcs_YsesSLsn3jo3kftIQfGehonx-YXgmHLuTCKBPYGPlJFie34wZb8TY6_1zL_mWXBWmyB7Yzr2Stsya7GRaNv3MWaiu"/>
+</div>
+<span class="font-label-sm text-label-sm mt-6 text-on-surface-variant">ID: FULL_BRAINROT_SQUAD</span>
+</div>
+</div>
+<div class="absolute -bottom-1/2 left-1/2 -translate-x-1/2 font-display-xl text-surface-container-high opacity-20 whitespace-nowrap -rotate-6 pointer-events-none scale-150">
+                CHAOS MODE CHAOS MODE CHAOS MODE CHAOS MODE
+            </div>
+</section>
+<!-- How to Join the Squad -->
+<section class="py-section-gap px-margin-desktop grid md:grid-cols-2 gap-24 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg uppercase italic mb-8">HOW TO JOIN<br/>THE SQUAD</h2>
+<div class="space-y-12">
+<div class="flex gap-6 items-start">
+<span class="font-display-xl text-headline-lg text-primary-fixed leading-none">01</span>
+<div>
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile uppercase mb-2">LOCK IN</h4>
+<p class="font-body-md text-on-surface-variant">Enter the training facility. Dedication is the only currency we accept. No ego, just evolution.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<span class="font-display-xl text-headline-lg text-secondary leading-none">02</span>
+<div>
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile uppercase mb-2">GLOW UP</h4>
+<p class="font-body-md text-on-surface-variant">Get the Goró. Use the damage reduction protocols to survive the nightlife and thrive in the sunlight.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<span class="font-display-xl text-headline-lg text-primary leading-none">03</span>
+<div>
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile uppercase mb-2">POST LEGACY</h4>
+<p class="font-body-md text-on-surface-variant">Share your chaos. Tag the Mansão and use the brainrot stickers to prove your membership in the elite.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary-fixed/20 blur-2xl group-hover:bg-primary-fixed/30 transition-all rounded-xl"></div>
+<div class="relative bg-surface-container p-8 rounded-xl border border-primary/30">
+<img class="w-full h-80 object-cover rounded-lg mb-8" data-alt="A cinematic, low-angle shot of a custom performance car parked outside a sleek, modern mansion under a starry night sky. The car is highlighted by glowing electric green neon underglow, and the mansion windows pulse with a violet party light. The atmosphere is one of extreme wealth, speed, and nocturnal adventure. The visual style is crisp and saturated, perfectly matching the high-contrast brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj2kL3FbDoT9VhUZ7EhxofP8aXJn0HBeEFGTo_IohX-mIyrHa_wU-5cuWUiQ3j-7PQb4ZW7KRYgZY2vqCLNM8LossTXN304z4mjZQQbJlfYK8QJMhd9Sk7uu9tJ2P4ixCAeq5YQTrh5J6IuEmMolvGfEOEJD9w5LfVtl5MTSQ7ZwJwrKqYiPHmjnqqyC1_UYPNDz6XTJYxheAktmszOfTqFksXcWqbvLQYBrnAX6_YiBC9wLV7Tp_bkQFDJylJ9j-YgptXcgEKDWEE"/>
+<div class="space-y-4">
+<input class="w-full bg-surface-container-high border-b border-primary-fixed p-4 font-label-sm text-primary uppercase focus:outline-none focus:border-secondary transition-colors" placeholder="ENTER YOUR SURVIVOR EMAIL" type="email"/>
+<button class="w-full bg-primary-fixed text-on-primary-fixed font-headline-lg py-6 text-2xl uppercase tracking-tighter hover:bg-secondary hover:text-on-secondary transition-all">
+                            APPLY FOR ADMISSION
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="full-width relative overflow-hidden bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-primary-fixed/10 flex flex-col items-center justify-center py-section-gap px-margin-desktop w-full relative">
+<div class="font-display-xl text-surface-container-highest/30 absolute left-1/2 -translate-x-1/2 top-10 pointer-events-none scale-150">
+            GORÓ DA MANSÃO
+        </div>
+<div class="z-10 text-center">
+<div class="flex gap-8 mb-12">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary footer-links:hover:tracking-tighter transition-all" href="#">PRIVACY</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary footer-links:hover:tracking-tighter transition-all" href="#">TERMS</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary footer-links:hover:tracking-tighter transition-all" href="#">WHOLESALE</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary footer-links:hover:tracking-tighter transition-all" href="#">LAB REPORTS</a>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface mb-8">
+                © 2024 GORÓ DA MANSÃO. DAMAGE REDUCTION FOR THE ELITE.
+            </p>
+<div class="flex gap-4 justify-center">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer transition-colors" style="font-size: 32px;">language</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer transition-colors" style="font-size: 32px;">social_leaderboard</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer transition-colors" style="font-size: 32px;">fitness_center</span>
+</div>
+</div>
+</footer>
+<!-- Side Navigation (Mobile/Hidden Desktop) -->
+<aside class="fixed left-0 top-0 h-full w-80 bg-surface-container-highest border-r border-secondary/30 shadow-[10px_0_30px_rgba(254,0,254,0.2)] flex flex-col pt-10 translate-x-[-100%] transition-transform z-[60]" id="side-nav">
+<div class="px-8 mb-12">
+<div class="font-display-xl text-secondary text-4xl italic">BRAINROT MAX</div>
+<div class="font-label-sm text-on-surface-variant">CHAOS MODE ENABLED</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 px-8 py-4 text-on-surface-variant hover:text-secondary hover:translate-x-2 transition-transform" href="#">
+<span class="material-symbols-outlined">celebration</span>
+<span class="font-headline-lg-mobile text-2xl uppercase">THE PARTY</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-on-surface-variant hover:text-secondary hover:translate-x-2 transition-transform" href="#">
+<span class="material-symbols-outlined">health_and_safety</span>
+<span class="font-headline-lg-mobile text-2xl uppercase">DAMAGE CONTROL</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-on-surface-variant hover:text-secondary hover:translate-x-2 transition-transform" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-headline-lg-mobile text-2xl uppercase">MERCH</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-on-surface-variant hover:text-secondary hover:translate-x-2 transition-transform" href="#">
+<span class="material-symbols-outlined">sticker</span>
+<span class="font-headline-lg-mobile text-2xl uppercase">STICKERS</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 bg-secondary text-on-secondary font-bold mx-2 rounded-lg chromatic-aberration-effect" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-headline-lg-mobile text-2xl uppercase">COMMUNITY</span>
+</a>
+</nav>
+<div class="mt-auto p-8">
+<button class="w-full bg-secondary text-on-secondary font-headline-lg py-4 text-xl uppercase italic">GET THE GLOW</button>
+</div>
+</aside>
+<script>
+        // Simple scroll reveal
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section, .sticker-card').forEach(el => {
+            el.classList.add('scroll-reveal');
+            observer.observe(el);
+        });
+
+        // Toggle party mode atmospheric effect
+        document.body.addEventListener('dblclick', () => {
+            document.body.classList.toggle('bg-background');
+            document.body.classList.toggle('bg-surface-dim');
+            console.log('BRAINROT MODE INTENSIFIED');
+        });
+    </script>
+</body></html>
